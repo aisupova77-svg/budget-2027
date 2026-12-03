@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="ru" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бюджет-2027 за один вечер — Анна Исупова</title>
+<meta name="description" content="Три сценария бюджета года: подставьте свои цифры 2026-го — прибыль, рентабельность и «на сколько месяцев хватит денег при −20%» пересчитаются сами.">
+<meta property="og:title" content="Бюджет-2027 за один вечер">
+<meta property="og:description" content="Три сценария — пессимистичный, базовый, оптимистичный. Подставьте свои цифры — всё посчитается само, включая новый налог и НДС.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<style>
+:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: var(--gen-ui-card, light-dark(#ffffff, #2b2b2b));
+  --card-border: var(--gen-ui-card-border, var(--border));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --gen-ui-primary, light-dark(#000000, #ffffff)
+  );
+  --content-accent: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --gen-ui-primary-foreground,
+    light-dark(rgb(255 255 255), rgb(0 0 0))
+  );
+  --secondary: var(
+    --gen-ui-secondary,
+    light-dark(rgb(230 230 230), rgb(54 54 54))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --gen-ui-input-border-focused,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--content-accent);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: var(--font-size-base);
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: var(--font-text-sm-size, calc(var(--font-size-base) - 2px));
+  --font-size-h1: var(--font-heading-md-size, calc(var(--font-size-base) + 4px));
+  --font-size-h2: var(--font-heading-sm-size, calc(var(--font-size-base) + 2px));
+  --font-size-h3: var(--font-heading-xs-size, var(--font-size-base));
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  /* 旧比例圆角会产生非标准档位；独立 token 与 App 层级保持一致。 */
+  --radius-sm: var(--border-radius-sm, 4px);
+  --radius-md: var(--border-radius-md, 6px);
+  --radius-lg: var(--border-radius-lg, 8px);
+  --radius-xl: var(--border-radius-xl, 12px);
+  --radius-2xl: var(--radius-xl);
+  --control-radius: var(--radius-lg);
+  --input-bg: var(--gen-ui-input, light-dark(#ffffff, #2b2b2b));
+  --input-bg-focused: var(--gen-ui-input-focused, var(--input-bg));
+  --input-border: var(--gen-ui-input-border, var(--input));
+  --input-border-hover: var(--gen-ui-input-border-hover, var(--border));
+  /* 独立导出没有宿主 focused token，仍需保留可辨认的键盘焦点。 */
+  --input-border-focused: var(--gen-ui-input-border-focused, var(--ring));
+  --placeholder: var(--gen-ui-foreground-subtlest, var(--muted-foreground));
+  --hover: var(--gen-ui-hover, var(--muted));
+  --selected: var(--gen-ui-selected, var(--muted));
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--content-accent);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* 只计算可见圆角容器，任意布局 wrapper 不增加层级。 */
+:is(.card, .widget) {
+  --control-radius: var(--radius-lg);
+}
+:is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-lg);
+  --control-radius: var(--radius-md);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-md);
+  --control-radius: var(--radius-sm);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-sm);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--gen-ui-border, var(--input));
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: transparent;
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--gen-ui-border-hover, var(--border));
+  background: color-mix(in srgb, var(--input-bg) 50%, transparent);
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  border-color: transparent;
+  color: var(--foreground);
+  background: var(--hover);
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.btn-secondary {
+  border-color: transparent;
+  background: var(--secondary);
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+/* 固定高度叠加正文行高会让放大字号溢出；变体仅约束最小高度，保留内容增长。 */
+.btn:is(.btn-xs, .btn-sm, .btn-lg) {
+  line-height: 1;
+  padding-block: 2px;
+}
+.btn-xs {
+  min-height: 20px;
+}
+.btn-sm {
+  min-height: 24px;
+}
+.btn-lg {
+  min-height: 32px;
+  padding-inline: 10px;
+}
+.btn svg.lucide {
+  --icon-size: 14px;
+}
+.btn-xs svg.lucide {
+  --icon-size: 10px;
+}
+.btn-sm svg.lucide {
+  --icon-size: 12px;
+}
+.btn-lg svg.lucide {
+  --icon-size: 16px;
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  -webkit-app-region: no-drag;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px;
+  padding: 0;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  width: 100%;
+  min-height: 28px;
+  justify-content: flex-start;
+  padding: 4px 8px;
+  font-size: var(--font-size-small);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover);
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: var(--input-bg);
+}
+
+.form-control::placeholder {
+  color: var(--placeholder);
+}
+
+.form-control[type="file"] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type="file"]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--input-bg);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 64px;
+  padding: 8px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--input-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+
+.form-select:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+.form-control.form-control-sm, .form-select.form-select-sm {
+  min-height: 28px;
+}
+.form-control.form-control-xs, .form-select.form-select-xs {
+  min-height: 24px;
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input-border);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  border-color: var(--input-border);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background-color: var(--input-bg);
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):not(:indeterminate):hover {
+  /* 半选不是未选中；避免 hover 覆盖 primary 背景导致横线失去对比。 */
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-foreground);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+  box-shadow: none;
+  content: "";
+  transform: translate(1px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(15px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:indeterminate {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:indeterminate::before {
+  display: block;
+  width: 8px;
+  height: 2px;
+  margin: 6px 3px;
+  background: var(--primary-foreground);
+  content: "";
+}
+.form-check-input:disabled {
+  opacity: 0.5;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: var(--gen-ui-border, var(--border));
+  color: var(--foreground);
+  background: var(--selected);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select,
+  .form-control.form-control-sm,
+  .form-control.form-control-xs,
+  .form-select.form-select-sm,
+  .form-select.form-select-xs,
+  .btn.btn-xs,
+  .btn.btn-sm,
+  .btn.btn-lg {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+
+html > body { padding: 0; }
+body { margin: 0; padding: 24px 16px 48px; }
+#b27 { max-width: 840px; margin: 0 auto; }
+
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var KEY = 'budget2027-tool';
+  var restored = null;
+  try { restored = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { restored = null; }
+  window.zcode = {
+    widgetState: restored,
+    setWidgetState: function(state){
+      try {
+        window.zcode.widgetState = state;
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) {}
+      return Promise.resolve();
+    }
+  };
+})();
+</script>
+<div id="b27">
+<style>
+#b27{font-variant-numeric:tabular-nums}
+#b27 .b27-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:12px 0 6px}
+@media (max-width:520px){#b27 .b27-fields{grid-template-columns:1fr}}
+#b27 .b27-concl{list-style:none;margin:10px 0 0;padding:0}
+#b27 .b27-citem{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+#b27 .b27-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;margin-top:5px;background:var(--muted-foreground)}
+#b27 .c-ok .b27-dot{background:var(--green)}
+#b27 .c-warn .b27-dot{background:var(--orange)}
+#b27 .c-bad .b27-dot{background:var(--red)}
+#b27 .c-info .b27-dot{background:var(--blue)}
+#b27 h3{margin-bottom:2px}
+#b27 .b27-legend span{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+#b27 .b27-swatch{width:12px;height:3px;border-radius:2px;display:inline-block}
+</style>
+
+<h1>Бюджет-2027 за один вечер</h1>
+<p class="text-muted">Четыре строки на сценарий — выручка (без НДС), переменные, постоянные, налоги. Подставьте цифры 2026 года и свои проценты сценариев: всё пересчитается само, а пессимистичный покажет, на сколько месяцев хватит денег.</p>
+
+<div class="b27-fields">
+  <div>
+    <label class="form-label" for="b27-rev">Выручка за 2026 год, ₽ (без НДС)</label>
+    <input class="form-control" id="b27-rev" inputmode="numeric" value="12 000 000">
+  </div>
+  <div>
+    <label class="form-label" for="b27-var">Переменные расходы, % от выручки</label>
+    <input class="form-control" id="b27-var" inputmode="numeric" value="60">
+  </div>
+  <div>
+    <label class="form-label" for="b27-fix">Постоянные расходы в месяц, ₽</label>
+    <input class="form-control" id="b27-fix" inputmode="numeric" value="300 000">
+  </div>
+  <div>
+    <label class="form-label" for="b27-cash">Деньги на счёте сейчас, ₽</label>
+    <input class="form-control" id="b27-cash" inputmode="numeric" value="500 000">
+  </div>
+  <div>
+    <label class="form-label" for="b27-tax">Ставка УСН, % от выручки</label>
+    <input class="form-control" id="b27-tax" inputmode="numeric" value="6">
+  </div>
+  <div>
+    <label class="form-label" for="b27-pe">Падение в пессимистичном, %</label>
+    <input class="form-control" id="b27-pe" inputmode="numeric" value="20">
+  </div>
+  <div>
+    <label class="form-label" for="b27-bg">Рост в базовом сценарии, % (0 — как в 2026)</label>
+    <input class="form-control" id="b27-bg" inputmode="numeric" value="0">
+  </div>
+  <div>
+    <label class="form-label" for="b27-og">Рост в оптимистичном, %</label>
+    <input class="form-control" id="b27-og" inputmode="numeric" value="25">
+  </div>
+  <label class="form-check" style="align-self:end;margin:0 0 4px">
+    <input class="form-check-input" type="checkbox" id="b27-hol">
+    <span class="form-check-label">Стоим на налоговых каникулах — налог платим впервые</span>
+  </label>
+</div>
+<p class="text-small text-muted">Пример уже подставлен — замените на свои цифры. Данные считаются в вашем браузере и никуда не отправляются; сохранятся, если вернётесь на страницу позже.</p>
+
+<div class="viz-grid">
+  <div class="card viz-stat">
+    <div class="text-muted text-small">Прибыль в месяц, базовый</div>
+    <div class="viz-stat-value" id="b27-stB">—</div>
+    <div class="text-small" id="b27-stBx">рентабельность</div>
+  </div>
+  <div class="card viz-stat">
+    <div class="text-muted text-small">Прибыль в месяц, пессимистичный</div>
+    <div class="viz-stat-value" id="b27-stP">—</div>
+    <div class="text-small" id="b27-stPx">пессимистичный</div>
+  </div>
+  <div class="card viz-stat">
+    <div class="text-muted text-small">Денег хватит в пессимистичном на</div>
+    <div class="viz-stat-value" id="b27-stS">—</div>
+    <div class="text-small" id="b27-stSx">если прибыль уйдёт в минус</div>
+  </div>
+  <div class="card viz-stat">
+    <div class="text-muted text-small">НДС в бюджете-2027</div>
+    <div class="viz-stat-value" id="b27-stN">—</div>
+    <div class="text-small" id="b27-stNx">порог 20 млн дохода</div>
+  </div>
+</div>
+
+<h3>Три сценария</h3>
+<p class="text-small text-muted">Пересчёт автоматический: поменяйте любую цифру — таблица, графики и выводы обновятся сразу.</p>
+<div class="table-responsive">
+<table class="table" id="b27-table">
+  <thead>
+    <tr>
+      <th>Показатель</th>
+      <th class="text-end" id="b27-hp">Пессимистичный</th>
+      <th class="text-end" id="b27-hb">Базовый</th>
+      <th class="text-end" id="b27-ho">Оптимистичный</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="text-small text-muted">Выручка указывается без НДС — НДС просчитывается сверху: 5% при доходе до 250 млн, 7% — до 450, без вычетов. УСН посчитан упрощённо с полной выручки. Точный расчёт по вашим операциям — с бухгалтером: нюансы лучше узнать до 31 декабря.</p>
+
+<div>
+  <h3>Сколько съедают постоянные расходы и налоги</h3>
+  <svg id="b27-ch1" role="img" aria-label="Сравнение маржи и чистой прибыли по трём сценариям" style="display:block;width:100%"></svg>
+  <p class="text-small text-muted">Светлый столбик — маржа (что осталось после переменных), цветной — чистая прибыль. Разница между ними — постоянные расходы и налоги.</p>
+</div>
+<div>
+  <h3>Деньги на счёте по месяцам 2027 года</h3>
+  <svg id="b27-ch2" role="img" aria-label="Линии остатка денег по месяцам для трёх сценариев" style="display:block;width:100%"></svg>
+  <div class="b27-legend text-small" id="b27-legend"></div>
+</div>
+
+<h3>Предварительные выводы</h3>
+<ul class="b27-concl" id="b27-concl" aria-live="polite"></ul>
+<p class="text-small text-muted">Это план, а не прогноз. Пессимистичный сценарий — не для паники: он для списка «что режем первым», который пишется в спокойном декабре.</p>
+<hr>
+<p class="text-small text-muted">Анна Исупова · <a href="https://t.me/anna_finarchitect">телеграм-канал «Финансы бизнеса»</a></p>
+
+<script>
+(function(){
+  var ids = {rev:'b27-rev', varPct:'b27-var', fix:'b27-fix', cash:'b27-cash', tax:'b27-tax', pe:'b27-pe', bg:'b27-bg', og:'b27-og'};
+  var nf = new Intl.NumberFormat('ru-RU');
+  var TH = 20e6, ND1 = 250e6, ND2 = 450e6;
+
+  function parseNum(s){ var d = (s || '').replace(/[^\d]/g, ''); return d ? +d : null; }
+  function val(k){ return parseNum(document.getElementById(ids[k]).value); }
+  function rub(n){ return nf.format(Math.round(n)) + ' ₽'; }
+  function fmt1(n){ return n.toLocaleString('ru-RU', {minimumFractionDigits: 1, maximumFractionDigits: 1}); }
+  function rubS(n){
+    var a = Math.abs(n), s = n < 0 ? '−' : '';
+    if (a >= 1e6) return s + fmt1(a / 1e6).replace(',0', '') + ' млн ₽';
+    if (a >= 1e3) return s + Math.round(a / 1e3) + ' тыс ₽';
+    return s + nf.format(Math.round(a)) + ' ₽';
+  }
+  function fmtDelta(d){ return d === 0 ? '0%' : (d > 0 ? '+' : '−') + fmt1(Math.abs(d) * 100) + '%'; }
+  function plural(n, one, few, many){
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  function scenarios(){
+    var rev = val('rev'), vp = val('varPct'), fix = val('fix'), tax = val('tax'), bg = val('bg'), og = val('og');
+    if (rev == null) return null;
+    vp = vp == null ? 0 : Math.min(100, vp);
+    tax = tax == null ? 0 : tax;
+    var pe = val('pe');
+    var baseD = (bg == null ? 0 : bg) / 100, optD = (og == null ? 0 : og) / 100;
+    var pessD = pe == null ? 0 : -Math.min(100, pe) / 100;
+    var deltas = [{k: 'pess', d: pessD}, {k: 'base', d: baseD}, {k: 'opt', d: optD}];
+    return deltas.map(function(o){
+      var r = rev * (1 + o.d);
+      var v = r * vp / 100, m = r - v;
+      var f = fix == null ? 0 : fix * 12;
+      var usn = r * tax / 100;
+      var nds = 0, ndsRate = 0;
+      if (r > TH || rev > TH){
+        ndsRate = r <= ND1 ? 5 : 7;
+        nds = r * ndsRate / 100;
+      }
+      var taxes = usn + nds;
+      var p = m - f - taxes;
+      return {k: o.k, d: o.d, rev: r, varExp: v, margin: m, fixed: f, usn: usn, nds: nds, ndsRate: ndsRate, taxes: taxes, profit: p, profitM: p / 12, roi: r > 0 ? p / r * 100 : 0};
+    });
+  }
+
+  var SVG = 'http://www.w3.org/2000/svg';
+  function el(n, a, t){
+    var e = document.createElementNS(SVG, n);
+    for (var k in a) e.setAttribute(k, a[k]);
+    if (t != null) e.textContent = t;
+    return e;
+  }
+  function widthOf(id){ return Math.max(240, document.getElementById(id).parentElement.clientWidth); }
+  function clearSvg(svg, w, h){
+    svg.innerHTML = '';
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  }
+  function placeholder(svg, w, h, msg){
+    svg.appendChild(el('text', {x: w / 2, y: h / 2, 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '12'}, msg));
+  }
+
+  function draw1(sc){
+    var svg = document.getElementById('b27-ch1'), w = widthOf('b27-ch1'), H = 230;
+    clearSvg(svg, w, H);
+    if (!sc){ placeholder(svg, w, H, 'Введите выручку за 2026 год'); return; }
+    var padL = 14, padR = 14, padT = 26, padB = 40;
+    var lo = 0, hi = 1;
+    sc.forEach(function(s){
+      lo = Math.min(lo, s.profit);
+      hi = Math.max(hi, s.margin, s.profit);
+    });
+    var span = hi - lo; lo -= span * 0.06; hi += span * 0.10;
+    var base = H - padB, top = padT;
+    function y(v){ return base - (v - lo) / (hi - lo) * (base - top); }
+    var innerW = w - padL - padR, slot = innerW / 3;
+    if (lo < 0 && y(0) < base - 2){
+      svg.appendChild(el('line', {x1: padL, y1: y(0), x2: w - padR, y2: y(0), stroke: 'var(--border)'}));
+    }
+    var labels = [fmtDelta(sc[0].d), fmtDelta(sc[1].d), fmtDelta(sc[2].d)];
+    sc.forEach(function(s, i){
+      var cx = padL + slot * i + slot / 2, bw = Math.min(40, slot * 0.22);
+      var ym = Math.min(y(0), y(s.margin)), hm = Math.abs(y(s.margin) - y(0));
+      if (hm > 0) svg.appendChild(el('rect', {x: cx - bw - 3, y: ym, width: bw, height: hm, rx: 3, fill: 'var(--muted)'}));
+      svg.appendChild(el('text', {x: cx - 3, y: Math.max(12, ym - 6), 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '11'}, rubS(s.margin)));
+      var yp = Math.min(y(0), y(s.profit)), hp = Math.abs(y(s.profit) - y(0));
+      var col = s.profit < 0 ? 'var(--red)' : 'var(--viz-series-1)';
+      if (hp > 0) svg.appendChild(el('rect', {x: cx + 3, y: yp, width: bw, height: hp, rx: 3, fill: col}));
+      svg.appendChild(el('text', {x: cx + 3 + bw / 2, y: (s.profit < 0 ? yp + hp + 14 : Math.max(12, yp - 6)), 'text-anchor': 'middle', fill: 'var(--foreground)', 'font-size': '11', 'font-weight': '500'}, rubS(s.profit)));
+      svg.appendChild(el('text', {x: cx, y: base + 16, 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '11'}, labels[i]));
+    });
+  }
+
+  function draw2(sc, cash){
+    var svg = document.getElementById('b27-ch2'), w = widthOf('b27-ch2'), H = 240;
+    clearSvg(svg, w, H);
+    if (!sc || cash == null){ placeholder(svg, w, H, 'Введите деньги на счёте и выручку'); return; }
+    var padL = 56, padR = 66, padT = 20, padB = 40;
+    var colors = {pess: 'var(--orange)', base: 'var(--viz-series-1)', opt: 'var(--green)'};
+    var names = {pess: fmtDelta(sc[0].d), base: 'базовый', opt: 'оптимистичный'};
+    var lo = 0, hi = cash;
+    sc.forEach(function(s){
+      for (var m = 0; m <= 12; m++) lo = Math.min(lo, cash + s.profitM * m);
+      hi = Math.max(hi, cash + s.profitM * 12);
+    });
+    if (hi <= lo) hi = lo + 1;
+    var span = hi - lo; lo -= span * 0.06; hi += span * 0.10;
+    var base = H - padB, top = padT, innerW = w - padL - padR;
+    function y(v){ return base - (v - lo) / (hi - lo) * (base - top); }
+    function x(m){ return padL + m / 12 * innerW; }
+    if (y(0) < base && y(0) > top){
+      svg.appendChild(el('line', {x1: padL, y1: y(0), x2: w - padR, y2: y(0), stroke: 'var(--border)'}));
+      svg.appendChild(el('text', {x: padL + 2, y: y(0) - 4, fill: 'var(--muted-foreground)', 'font-size': '11'}, '0'));
+    }
+    var ends = [];
+    sc.forEach(function(s){
+      var pts = [];
+      for (var m = 0; m <= 12; m++) pts.push([x(m), y(cash + s.profitM * m)]);
+      var d = 'M' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L');
+      svg.appendChild(el('path', {d: d, fill: 'none', stroke: colors[s.k], 'stroke-width': 2.5, 'stroke-linecap': 'round'}));
+      ends.push({k: s.k, y: pts[12][1], v: cash + s.profitM * 12, m: s.profitM});
+      if (s.k === 'pess' && s.profitM < 0 && cash > 0){
+        var cross = cash / Math.abs(s.profitM);
+        if (cross <= 12){
+          var cx = x(cross), cy = y(0);
+          svg.appendChild(el('circle', {cx: cx, cy: cy, r: 4, fill: 'var(--red)'}));
+          svg.appendChild(el('text', {x: Math.max(padL + 30, Math.min(w - padR - 30, cx)), y: cy + 18, 'text-anchor': 'middle', fill: 'var(--red)', 'font-size': '11', 'font-weight': '500'}, 'кончаются: месяц ' + Math.round(cross)));
+        }
+      }
+    });
+    ends.sort(function(a, b){ return a.y - b.y; });
+    var lastY = null;
+    ends.forEach(function(e){
+      var ly = lastY == null ? e.y : Math.max(e.y, lastY + 14);
+      lastY = ly;
+      svg.appendChild(el('text', {x: w - padR + 6, y: ly + 4, fill: colors[e.k], 'font-size': '11'}, names[e.k]));
+    });
+    [0, 6, 12].forEach(function(m){
+      svg.appendChild(el('text', {x: x(m), y: base + 16, 'text-anchor': m === 0 ? 'start' : (m === 12 ? 'end' : 'middle'), fill: 'var(--muted-foreground)', 'font-size': '11'}, m === 0 ? 'старт' : String(m)));
+    });
+    svg.appendChild(el('text', {x: padL + innerW / 2, y: H - 4, 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '11', 'class': 'axis-title', 'data-axis': 'x'}, 'месяцы 2027 года'));
+    svg.appendChild(el('text', {x: 14, y: top + (base - top) / 2, 'text-anchor': 'middle', fill: 'var(--muted-foreground)', 'font-size': '11', 'class': 'axis-title', 'data-axis': 'y', transform: 'rotate(-90 14 ' + (top + (base - top) / 2) + ')'}, 'деньги на счёте, ₽'));
+  }
+
+  function setStat(idV, idC, v, c){
+    document.getElementById(idV).textContent = v;
+    document.getElementById(idC).textContent = c;
+  }
+
+  function row(label, f, strong){
+    var t = document.querySelector('#b27-table tbody');
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td' + (strong ? ' style="font-weight:500"' : '') + '>' + label + '</td>' +
+      '<td class="text-end"' + (strong ? ' style="font-weight:500"' : '') + '>' + f('pess') + '</td>' +
+      '<td class="text-end"' + (strong ? ' style="font-weight:500"' : '') + '>' + f('base') + '</td>' +
+      '<td class="text-end"' + (strong ? ' style="font-weight:500"' : '') + '>' + f('opt') + '</td>';
+    t.appendChild(tr);
+  }
+  function byKey(sc){ var o = {}; sc.forEach(function(s){ o[s.k] = s; }); return o; }
+
+  function update(){
+    document.querySelector('#b27-table tbody').innerHTML = '';
+    var sc = scenarios();
+    var cash = val('cash');
+    var hol = document.getElementById('b27-hol').checked;
+    if (!sc){
+      setStat('b27-stB', 'b27-stBx', '—', 'рентабельность');
+      setStat('b27-stP', 'b27-stPx', '—', 'пессимистичный');
+      setStat('b27-stS', 'b27-stSx', '—', 'если прибыль уйдёт в минус');
+      setStat('b27-stN', 'b27-stNx', '—', 'порог 20 млн дохода');
+      draw1(null); draw2(null, cash);
+      document.getElementById('b27-legend').innerHTML = '';
+      return;
+    }
+    var m = byKey(sc);
+    document.getElementById('b27-hp').textContent = 'Пессимистичный, ' + fmtDelta(m.pess.d);
+    document.getElementById('b27-hb').textContent = 'Базовый, ' + (m.base.d === 0 ? 'как 2026' : fmtDelta(m.base.d));
+    document.getElementById('b27-ho').textContent = 'Оптимистичный, ' + fmtDelta(m.opt.d);
+
+    row('Выручка за год (без НДС)', function(k){ return rub(m[k].rev); });
+    row('Переменные расходы', function(k){ return rub(m[k].varExp); });
+    row('Маржа', function(k){ return rub(m[k].margin); });
+    row('Постоянные расходы (×12)', function(k){ return rub(m[k].fixed); });
+    row('Налог УСН' + (hol ? ' — впервые' : ''), function(k){ return rub(m[k].usn); });
+    row('НДС' + (m.base.ndsRate ? ' (' + m.base.ndsRate + '%)' : ''), function(k){ return m[k].nds > 0 ? rub(m[k].nds) : '—'; });
+    row('Чистая прибыль за год', function(k){ return rub(m[k].profit); }, true);
+    row('Прибыль в месяц', function(k){ return rub(m[k].profitM); }, true);
+    row('Рентабельность', function(k){ return fmt1(m[k].roi) + '%'; });
+
+    setStat('b27-stB', 'b27-stBx', rubS(m.base.profitM), 'рентабельность ' + fmt1(m.base.roi) + '%');
+    setStat('b27-stP', 'b27-stPx', rubS(m.pess.profitM), 'пессимистичный, ' + fmtDelta(m.pess.d));
+    if (m.pess.profitM < 0){
+      if (cash != null && cash > 0){
+        var mo = cash / Math.abs(m.pess.profitM);
+        setStat('b27-stS', 'b27-stSx', fmt1(mo) + ' ' + plural(Math.round(mo), 'месяц', 'месяца', 'месяцев'), 'потом — минус, если ничего не менять');
+      } else {
+        setStat('b27-stS', 'b27-stSx', '—', 'укажите деньги на счёте — посчитаем, на сколько хватит');
+      }
+    } else {
+      setStat('b27-stS', 'b27-stSx', 'весь год', 'даже пессимистичный не съедает подушку');
+    }
+    var ndsActive = m.base.nds > 0 || m.pess.nds > 0 || m.opt.nds > 0;
+    if (ndsActive) setStat('b27-stN', 'b27-stNx', m.base.ndsRate + '% в год', 'сверх выручки, без вычетов');
+    else setStat('b27-stN', 'b27-stNx', 'нет', 'доход ниже порога 20 млн');
+
+    draw1(sc); draw2(sc, cash);
+    document.getElementById('b27-legend').innerHTML =
+      '<span><span class="b27-swatch" style="background:var(--orange)"></span>' + fmtDelta(m.pess.d) + '</span>' +
+      '<span><span class="b27-swatch" style="background:var(--viz-series-1)"></span>базовый</span>' +
+      '<span><span class="b27-swatch" style="background:var(--green)"></span>оптимистичный</span>';
+
+    var items = [];
+    if (m.pess.profit < 0){
+      var mos = cash != null && cash > 0 ? cash / Math.abs(m.pess.profitM) : null;
+      items.push({cls: 'c-bad', t: '<strong>Проверка выживания:</strong> при ' + fmtDelta(m.pess.d) + ' бизнес теряет ' + rubS(Math.abs(m.pess.profitM)) + ' в месяц' +
+        (mos ? ' — денег на счёте хватит на ' + fmt1(mos) + ' ' + plural(Math.round(mos), 'месяц', 'месяца', 'месяцев') : '') +
+        '. Список «что режем первым» пишем сейчас, в декабре, а не в мае.'});
+    } else if (m.pess.profit < m.base.profit * 0.25){
+      items.push({cls: 'c-warn', t: '<strong>Проверка выживания:</strong> при ' + fmtDelta(m.pess.d) + ' прибыль почти исчезает (' + rubS(m.pess.profitM) + ' в месяц). Запас прочности тонкий: посмотрите постоянные расходы — они не сжимаются сами.'});
+    } else {
+      items.push({cls: 'c-ok', t: '<strong>Проверка выживания:</strong> даже при ' + fmtDelta(m.pess.d) + ' бизнес зарабатывает ' + rubS(m.pess.profitM) + ' в месяц. Это запас прочности, с которым спокойно спится.'});
+    }
+    if (m.base.roi < 0){
+      items.push({cls: 'c-bad', t: '<strong>Базовый сценарий в минусе.</strong> Год с привычной выручкой уже не сходится: постоянные расходы и налоги съедают маржу целиком. Это не прогноз, это сигнал пересобрать расходы или цены.'});
+    } else if (m.base.roi < 5){
+      items.push({cls: 'c-warn', t: '<strong>Базовый сценарий:</strong> рентабельность ' + fmt1(m.base.roi) + '% — работа почти «в ноль». Любой сбой (клиент задержал оплату, аренда выросла) съедает всю прибыль.'});
+    } else {
+      items.push({cls: 'c-ok', t: '<strong>Базовый сценарий:</strong> прибыль ' + rubS(m.base.profitM) + ' в месяц, рентабельность ' + fmt1(m.base.roi) + '%. По нему живём: зарплаты, закупки, налоги — из него.'});
+    }
+    var lift = m.opt.profitM - m.base.profitM;
+    if (m.opt.profit > m.base.profit){
+      var times = m.base.profitM > 0 ? ' (в ' + fmt1(m.opt.profitM / m.base.profitM) + ' раза)' : '';
+      items.push({cls: 'c-info', t: '<strong>Оптимистичный — мечты в цифрах:</strong> +' + fmt1(m.opt.d * 100) + '% выручки дают +' + rubS(lift) + ' прибыли в месяц' + times + '. Но зарплаты из него не платим: платим из базового.'});
+    }
+    if (ndsActive){
+      items.push({cls: 'c-warn', t: '<strong>НДС появляется в бюджете — сверх выручки:</strong> ' + rubS(m.base.nds) + ' за год по базовому сценарию. Пониженная ставка без вычетов — не единственный вариант: если покупатели на общей системе, возможно, выгоднее ОСНО с вычетом. Такое решение принимается до 31 декабря.'});
+    }
+    if (hol){
+      items.push({cls: 'c-warn', t: '<strong>Налог платите впервые.</strong> Каникулы заканчиваются 31 декабря: строка «налог» (' + rubS(m.base.usn) + ' за год по базовому) в бюджете появляется впервые. Знать её надо сейчас, а не по платёжке в январе.'});
+    }
+    var ul = document.getElementById('b27-concl');
+    ul.innerHTML = '';
+    items.forEach(function(it){
+      var li = document.createElement('li');
+      li.className = 'b27-citem ' + it.cls;
+      li.innerHTML = '<span class="b27-dot" aria-hidden="true"></span><span>' + it.t + '</span>';
+      ul.appendChild(li);
+    });
+  }
+
+  var saveT = null;
+  function save(){
+    if (typeof window.zcode === 'undefined' || !window.zcode.setWidgetState) return;
+    clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      var o = {hol: document.getElementById('b27-hol').checked};
+      for (var k in ids) o[k] = document.getElementById(ids[k]).value;
+      window.zcode.setWidgetState({privateContent: {b27: o}}).catch(function(){});
+    }, 500);
+  }
+
+  function apply(sv){
+    if (!sv) return false;
+    for (var k in ids) if (sv[k] != null) document.getElementById(ids[k]).value = sv[k];
+    if (sv.hol != null) document.getElementById('b27-hol').checked = !!sv.hol;
+    return true;
+  }
+  function load(){
+    try {
+      var st = window.zcode && window.zcode.widgetState;
+      if (st && st.privateContent && st.privateContent.b27) apply(st.privateContent.b27);
+    } catch (e) {}
+  }
+  window.addEventListener('zcode:set_globals', function(ev){
+    var st = ev.detail && ev.detail.globals && ev.detail.globals.widgetState;
+    if (st && st.privateContent && st.privateContent.b27){
+      apply(st.privateContent.b27);
+      update();
+    }
+  });
+
+  load();
+  for (var key in ids){
+    var f = document.getElementById(ids[key]);
+    f.addEventListener('input', function(){ update(); save(); });
+    f.addEventListener('blur', function(){
+      var n = parseNum(this.value);
+      var pctField = ['b27-var', 'b27-tax', 'b27-bg', 'b27-og', 'b27-pe'].indexOf(this.id) >= 0;
+      if (n != null) this.value = pctField ? String(n) : nf.format(n);
+    });
+  }
+  document.getElementById('b27-hol').addEventListener('change', function(){ update(); save(); });
+  update();
+
+  var rafPending = false;
+  if (typeof ResizeObserver !== 'undefined'){
+    new ResizeObserver(function(){
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function(){ rafPending = false; update(); });
+    }).observe(document.getElementById('b27'));
+  }
+})();
+</script>
+</div>
+
+</body>
+</html>
